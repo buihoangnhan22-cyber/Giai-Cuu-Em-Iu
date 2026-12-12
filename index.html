@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Giải cứu em iu</title>
+<title>Cáo con cứu Thỏ bông 💗</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -12,21 +12,22 @@
 body {
   margin: 0;
   padding: 12px;
-  background: #182848;
-  color: white;
-  font-family: Arial;
+  background: #dff3ff;
+  color: #875b65;
+  font-family: Arial, sans-serif;
   text-align: center;
-  touch-action: manipulation;
 }
 
 h1 {
-  color: gold;
+  color: #f17da5;
   font-size: 25px;
+  text-shadow: 2px 2px white;
 }
 
 #info {
-  font-size: 18px;
-  margin: 12px;
+  font-size: 21px;
+  margin: 14px;
+  font-weight: bold;
 }
 
 #game {
@@ -37,13 +38,14 @@ h1 {
   min-height: 280px;
   margin: auto;
   overflow: hidden;
-  border: 4px solid white;
-  border-radius: 12px;
+  border: 5px solid white;
+  border-radius: 22px;
   background: linear-gradient(
-    #58c8ff 0%,
-    #b9edff 76%,
-    #31843a 76%
+    #9cddff 0%,
+    #e5f8ff 70%,
+    #a9df85 70%
   );
+  box-shadow: 0 5px 15px #a8d5e5;
 }
 
 #ground {
@@ -51,21 +53,56 @@ h1 {
   bottom: 0;
   width: 100%;
   height: 70px;
-  background: #31843a;
+  background: #a5d878;
+  border-top: 7px solid #c9ed91;
 }
 
 .character {
   position: absolute;
-  font-size: 36px;
+  font-size: 43px;
   bottom: 70px;
   line-height: 1;
   user-select: none;
+  filter: drop-shadow(2px 4px 2px #0002);
 }
 
-#player { left: 20px; }
-#monster { left: 55%; }
-#key { left: 30%; bottom: 100px; }
-#princess { right: 12px; }
+#player {
+  left: 20px;
+  transform-origin: bottom center;
+  z-index: 3;
+  animation: foxIdle .8s infinite ease-in-out;
+}
+
+#player.running {
+  animation: foxRun .22s infinite alternate;
+}
+
+#player.jumping {
+  animation: foxJump .25s infinite alternate;
+}
+
+#monster {
+  left: 55%;
+  z-index: 2;
+  animation: monsterBounce .6s infinite ease-in-out;
+}
+
+#key {
+  left: 30%;
+  bottom: 105px;
+  animation: keyGlow .9s infinite alternate;
+}
+
+#princess {
+  right: 12px;
+  z-index: 2;
+  animation: bunnyBounce 1s infinite ease-in-out;
+}
+
+#princess.rescued {
+  animation: happyBunny .35s infinite alternate;
+}
+
 #castle {
   position: absolute;
   right: 0;
@@ -73,10 +110,47 @@ h1 {
   font-size: 65px;
 }
 
+@keyframes foxIdle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-4px) rotate(-3deg); }
+}
+
+@keyframes foxRun {
+  from { transform: translateY(0) rotate(-9deg) scale(1.04); }
+  to { transform: translateY(-6px) rotate(9deg) scale(.96); }
+}
+
+@keyframes foxJump {
+  from { transform: rotate(-10deg) scale(1.05); }
+  to { transform: rotate(10deg) scale(.95); }
+}
+
+@keyframes monsterBounce {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+
+@keyframes bunnyBounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+
+@keyframes happyBunny {
+  from { transform: translateY(-5px) rotate(-10deg); }
+  to { transform: translateY(-15px) rotate(10deg); }
+}
+
+@keyframes keyGlow {
+  from { transform: translateY(0) rotate(-12deg) scale(1); }
+  to { transform: translateY(-12px) rotate(12deg) scale(1.2); }
+}
+
 #message {
-  color: gold;
+  color: #e66c99;
   font-weight: bold;
-  min-height: 28px;
+  font-size: 17px;
+  min-height: 30px;
+  margin: 15px 0;
 }
 
 #controls {
@@ -89,52 +163,78 @@ h1 {
 .control {
   width: 85px;
   height: 65px;
-  border: 2px solid white;
-  border-radius: 14px;
-  background: #2878dc;
+  border: 3px solid white;
+  border-radius: 20px;
+  background: #8dc9f7;
   color: white;
-  font-size: 23px;
+  font-size: 25px;
   font-weight: bold;
+  box-shadow: 0 4px 0 #69a9df;
   touch-action: none;
   user-select: none;
 }
 
+#jump {
+  background: #f59abb;
+  box-shadow: 0 4px 0 #d8759a;
+}
+
 .control:active {
-  background: #ff9900;
-  transform: scale(.94);
+  transform: scale(.92);
 }
 
 #restart {
-  padding: 12px 25px;
-  border: none;
-  border-radius: 10px;
-  background: gold;
+  padding: 13px 28px;
+  border: 3px solid white;
+  border-radius: 18px;
+  background: #ffcf72;
+  color: #875b35;
   font-size: 18px;
   font-weight: bold;
+  box-shadow: 0 4px 0 #e6a84d;
+}
+
+.heart {
+  position: absolute;
+  font-size: 23px;
+  pointer-events: none;
+  animation: heartFly 1.2s forwards;
+  z-index: 5;
+}
+
+@keyframes heartFly {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(.6);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-90px) scale(1.5);
+  }
 }
 </style>
 </head>
 
 <body>
 
-<h1>🏰 GIẢI CỨU EM IU 👸</h1>
+<h1>🦊 CÁO CON CỨU THỎ BÔNG 🐰</h1>
 
 <div id="info">
-❤️ <span id="life">3</span>
-&nbsp;&nbsp;
-🔑 <span id="keys">0</span>
+  ❤️ <span id="life">3</span>
+  &nbsp;&nbsp;
+  🔑 <span id="keys">0</span>
 </div>
 
 <div id="game">
   <div id="ground"></div>
   <div id="castle">🏰</div>
-  <div class="character" id="player">🤴</div>
-  <div class="character" id="monster">👹</div>
+  <div class="character" id="player">🦊</div>
+  <div class="character" id="monster">👾</div>
   <div class="character" id="key">🔑</div>
-  <div class="character" id="princess">👸</div>
+  <div class="character" id="princess">🐰</div>
 </div>
 
-<p id="message">Hãy tìm chìa khóa và cứu em iu!</p>
+<p id="message">Hãy tìm chìa khóa và cứu Thỏ bông nhé! 💗</p>
 
 <div id="controls">
   <button class="control" id="left">⬅️</button>
@@ -161,6 +261,7 @@ let active = true;
 let monsterX = 0;
 let direction = 1;
 let lastHit = 0;
+let runTimer = null;
 
 function render() {
   player.style.left = x + "px";
@@ -168,21 +269,41 @@ function render() {
   monster.style.left = monsterX + "px";
 }
 
-function jump() {
-  if (active && !jumping) {
-    jumping = true;
-    velocity = 13;
-  }
-}
-
-function move(direction) {
+function move(dir) {
   if (!active) return;
 
-  x += direction * 22;
+  x += dir * 6;
   x = Math.max(0, Math.min(
     game.clientWidth - player.offsetWidth, x
   ));
+
+  player.classList.add("running");
+  clearTimeout(runTimer);
+
+  runTimer = setTimeout(() => {
+    player.classList.remove("running");
+  }, 180);
+
   render();
+}
+
+function jump() {
+  if (!active || jumping) return;
+
+  jumping = true;
+  velocity = 13;
+  player.classList.add("jumping");
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "💗";
+  heart.style.left = (x + 15) + "px";
+  heart.style.bottom = (100 + y) + "px";
+
+  game.appendChild(heart);
+  setTimeout(() => heart.remove(), 1200);
 }
 
 function update() {
@@ -195,10 +316,11 @@ function update() {
     if (y <= 0) {
       y = 0;
       jumping = false;
+      player.classList.remove("jumping");
     }
   }
 
-  let width = game.clientWidth;
+  const width = game.clientWidth;
 
   monsterX += direction * 1.2;
 
@@ -207,41 +329,51 @@ function update() {
     direction *= -1;
   }
 
-  // Lấy chìa khóa
+  // Nhặt chìa khóa
   if (keys === 0 &&
       Math.abs(x - width * 0.30) < 35 &&
       y < 45) {
     keys = 1;
     key.style.display = "none";
+
     document.getElementById("keys").textContent = 1;
     document.getElementById("message").textContent =
-      "Đã lấy chìa khóa! Hãy đến lâu đài!";
+      "✨ Đã lấy chìa khóa! Mau đến cứu Thỏ bông!";
+    createHeart();
   }
 
   // Va chạm quái vật
-  if (Math.abs(x - monsterX) < 35 &&
+  if (Math.abs(x - monsterX) < 38 &&
       y < 30 && Date.now() - lastHit > 1200) {
+
     life--;
     lastHit = Date.now();
 
     document.getElementById("life").textContent = life;
     x = 20;
+    y = 0;
+    jumping = false;
+    player.classList.remove("jumping");
 
     if (life <= 0) {
-      endGame("💀 Bạn đã thua! Hãy chơi lại!");
+      endGame("🥺 Cáo con hết sức rồi! Thử lại nhé!");
     }
   }
 
-  // Giải cứu công chúa
-  let princessX = width - 55;
+  // Cứu Thỏ bông
+  const princessX = width - 55;
 
   if (x > princessX - 35) {
     if (keys === 1) {
-      endGame("🎉 CHIẾN THẮNG! Đã giải cứu em iu!");
+      princess.classList.add("rescued");
+
+      endGame("💗 YÊU QUÁ! Cáo con đã cứu được Thỏ bông!");
+      for (let i = 0; i < 5; i++) createHeart();
+
     } else {
       x = princessX - 40;
       document.getElementById("message").textContent =
-        "🔒 Hãy tìm chìa khóa trước!";
+        "🔒 Chưa có chìa khóa đâu! Đi tìm trước nhé!";
     }
   }
 
@@ -270,18 +402,25 @@ function startGame() {
   direction = 1;
   lastHit = 0;
 
+  player.classList.remove("jumping", "running");
+  princess.classList.remove("rescued");
+
   key.style.display = "block";
 
   document.getElementById("life").textContent = 3;
   document.getElementById("keys").textContent = 0;
   document.getElementById("message").textContent =
-    "Hãy tìm chìa khóa và cứu công chúa!";
+    "Hãy tìm chìa khóa và cứu Thỏ bông nhé! 💗";
 
   render();
 }
 
-// Bàn phím máy tính
+// Bàn phím
 document.addEventListener("keydown", e => {
+  if (["ArrowLeft", "ArrowRight", "ArrowUp", " "].includes(e.key)) {
+    e.preventDefault();
+  }
+
   if (e.key === "ArrowLeft" || e.key === "a")
     move(-1);
 
@@ -292,7 +431,7 @@ document.addEventListener("keydown", e => {
     jump();
 });
 
-// Nút cảm ứng điện thoại
+// Nút cảm ứng
 function holdButton(id, action) {
   const button = document.getElementById(id);
   let timer = null;
