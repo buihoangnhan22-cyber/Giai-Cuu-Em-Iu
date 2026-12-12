@@ -425,7 +425,7 @@ document.addEventListener("keydown", e => {
     move(-1);
 
   if (e.key === "ArrowRight" || e.key === "d")
-    move(1);
+    move(2);
 
   if (e.key === " " || e.key === "ArrowUp")
     jump();
@@ -453,7 +453,7 @@ function holdButton(id, action) {
 }
 
 holdButton("left", () => move(-1));
-holdButton("right", () => move(1));
+holdButton("right", () => move(2));
 
 document.getElementById("jump")
   .addEventListener("pointerdown", e => {
