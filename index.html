@@ -3,206 +3,327 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Giải cứu công chúa</title>
+
 <style>
+* { box-sizing: border-box; }
+
 body {
-    margin: 0;
-    background: #151b3d;
-    color: white;
-    text-align: center;
-    font-family: Arial;
+  margin: 0;
+  padding: 12px;
+  background: #182848;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  touch-action: manipulation;
 }
-h1 { color: gold; }
+
+h1 {
+  color: gold;
+  font-size: 25px;
+}
+
+#info {
+  font-size: 18px;
+  margin: 12px;
+}
+
 #game {
-    width: 800px;
-    max-width: 96vw;
-    height: 400px;
-    margin: auto;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(#62c8ff 0%, #b4edff 75%, #419c42 75%);
-    border: 4px solid white;
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  height: min(55vh, 420px);
+  min-height: 280px;
+  margin: auto;
+  overflow: hidden;
+  border: 4px solid white;
+  border-radius: 12px;
+  background: linear-gradient(
+    #58c8ff 0%,
+    #b9edff 76%,
+    #31843a 76%
+  );
 }
+
 #ground {
-    position: absolute;
-    bottom: 0;
-    height: 85px;
-    width: 100%;
-    background: #31843a;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 70px;
+  background: #31843a;
 }
-.player, .monster, .princess, .key {
-    position: absolute;
-    font-size: 38px;
+
+.character {
+  position: absolute;
+  font-size: 36px;
+  bottom: 70px;
+  line-height: 1;
+  user-select: none;
 }
-.player { left: 40px; bottom: 85px; }
-.monster { left: 400px; bottom: 85px; }
-.key { left: 230px; bottom: 100px; }
-.princess { right: 25px; bottom: 85px; }
+
+#player { left: 20px; }
+#monster { left: 55%; }
+#key { left: 30%; bottom: 100px; }
+#princess { right: 12px; }
 #castle {
-    position: absolute;
-    right: 0;
-    bottom: 85px;
-    font-size: 75px;
+  position: absolute;
+  right: 0;
+  bottom: 70px;
+  font-size: 65px;
 }
+
 #message {
-    color: gold;
-    font-size: 22px;
-    font-weight: bold;
+  color: gold;
+  font-weight: bold;
+  min-height: 28px;
 }
-button {
-    padding: 12px 22px;
-    margin: 8px;
-    border: none;
-    border-radius: 10px;
-    background: gold;
-    font-size: 18px;
+
+#controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px auto;
+}
+
+.control {
+  width: 85px;
+  height: 65px;
+  border: 2px solid white;
+  border-radius: 14px;
+  background: #2878dc;
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+  touch-action: none;
+  user-select: none;
+}
+
+.control:active {
+  background: #ff9900;
+  transform: scale(.94);
+}
+
+#restart {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background: gold;
+  font-size: 18px;
+  font-weight: bold;
 }
 </style>
 </head>
+
 <body>
 
 <h1>🏰 GIẢI CỨU CÔNG CHÚA 👸</h1>
 
-<p>
-❤️ Mạng: <span id="life">3</span>
-🔑 Chìa khóa: <span id="keys">0</span>
-</p>
+<div id="info">
+❤️ <span id="life">3</span>
+&nbsp;&nbsp;
+🔑 <span id="keys">0</span>
+</div>
 
 <div id="game">
-    <div id="ground"></div>
-    <div id="castle">🏰</div>
-    <div class="player" id="player">🤴</div>
-    <div class="monster" id="monster">👹</div>
-    <div class="key" id="key">🔑</div>
-    <div class="princess" id="princess">👸</div>
+  <div id="ground"></div>
+  <div id="castle">🏰</div>
+  <div class="character" id="player">🤴</div>
+  <div class="character" id="monster">👹</div>
+  <div class="character" id="key">🔑</div>
+  <div class="character" id="princess">👸</div>
 </div>
 
 <p id="message">Hãy tìm chìa khóa và cứu công chúa!</p>
 
-<button onclick="startGame()">Chơi lại</button>
+<div id="controls">
+  <button class="control" id="left">⬅️</button>
+  <button class="control" id="jump">⬆️</button>
+  <button class="control" id="right">➡️</button>
+</div>
+
+<button id="restart" onclick="startGame()">🔄 Chơi lại</button>
 
 <script>
+const game = document.getElementById("game");
 const player = document.getElementById("player");
 const monster = document.getElementById("monster");
 const key = document.getElementById("key");
 const princess = document.getElementById("princess");
 
-let x = 40;
+let x = 20;
 let y = 0;
 let velocity = 0;
 let jumping = false;
 let keys = 0;
 let life = 3;
 let active = true;
-let monsterX = 400;
+let monsterX = 0;
+let direction = 1;
+let lastHit = 0;
 
 function render() {
-    player.style.left = x + "px";
-    player.style.bottom = (85 + y) + "px";
-    monster.style.left = monsterX + "px";
+  player.style.left = x + "px";
+  player.style.bottom = (70 + y) + "px";
+  monster.style.left = monsterX + "px";
 }
 
-function hit(a, b, range = 38) {
-    return Math.abs(a - b) < range;
+function jump() {
+  if (active && !jumping) {
+    jumping = true;
+    velocity = 13;
+  }
+}
+
+function move(direction) {
+  if (!active) return;
+
+  x += direction * 22;
+  x = Math.max(0, Math.min(
+    game.clientWidth - player.offsetWidth, x
+  ));
+  render();
 }
 
 function update() {
-    if (!active) return;
+  if (!active) return;
 
-    if (jumping) {
-        y += velocity;
-        velocity -= 0.7;
+  if (jumping) {
+    y += velocity;
+    velocity -= 0.7;
 
-        if (y <= 0) {
-            y = 0;
-            jumping = false;
-        }
+    if (y <= 0) {
+      y = 0;
+      jumping = false;
     }
+  }
 
-    monsterX += Math.sin(Date.now() / 250) * 1.5;
+  let width = game.clientWidth;
 
-    if (hit(x, monsterX, 35) && y < 25) {
-        life--;
-        document.getElementById("life").textContent = life;
-        x = 40;
-        monsterX = 400;
+  monsterX += direction * 1.2;
 
-        if (life <= 0) {
-            endGame("💀 Bạn đã thua! Hãy thử lại!");
-        }
+  if (monsterX > width * 0.78 ||
+      monsterX < width * 0.43) {
+    direction *= -1;
+  }
+
+  // Lấy chìa khóa
+  if (keys === 0 &&
+      Math.abs(x - width * 0.30) < 35 &&
+      y < 45) {
+    keys = 1;
+    key.style.display = "none";
+    document.getElementById("keys").textContent = 1;
+    document.getElementById("message").textContent =
+      "Đã lấy chìa khóa! Hãy đến lâu đài!";
+  }
+
+  // Va chạm quái vật
+  if (Math.abs(x - monsterX) < 35 &&
+      y < 30 && Date.now() - lastHit > 1200) {
+    life--;
+    lastHit = Date.now();
+
+    document.getElementById("life").textContent = life;
+    x = 20;
+
+    if (life <= 0) {
+      endGame("💀 Bạn đã thua! Hãy chơi lại!");
     }
+  }
 
-    if (keys === 0 && hit(x, 230, 35)) {
-        keys = 1;
-        key.style.display = "none";
-        document.getElementById("keys").textContent = keys;
-        document.getElementById("message").textContent =
-            "Bạn đã có chìa khóa! Hãy đến lâu đài!";
+  // Giải cứu công chúa
+  let princessX = width - 55;
+
+  if (x > princessX - 35) {
+    if (keys === 1) {
+      endGame("🎉 CHIẾN THẮNG! Đã giải cứu công chúa!");
+    } else {
+      x = princessX - 40;
+      document.getElementById("message").textContent =
+        "🔒 Hãy tìm chìa khóa trước!";
     }
+  }
 
-    if (x > 700) {
-        if (keys === 1) {
-            endGame("🎉 CHIẾN THẮNG! Bạn đã giải cứu công chúa!");
-        } else {
-            x = 700;
-            document.getElementById("message").textContent =
-                "🔒 Cửa lâu đài bị khóa! Hãy tìm chìa khóa!";
-        }
-    }
-
-    render();
-    requestAnimationFrame(update);
+  render();
 }
 
-document.addEventListener("keydown", e => {
-    if (!active) return;
-
-    if (e.key === "ArrowRight" || e.key === "d") {
-        x = Math.min(750, x + 12);
-    }
-
-    if (e.key === "ArrowLeft" || e.key === "a") {
-        x = Math.max(0, x - 12);
-    }
-
-    if ((e.key === " " || e.key === "ArrowUp") && !jumping) {
-        jumping = true;
-        velocity = 13;
-    }
-
-    render();
-});
-
 function endGame(message) {
-    active = false;
-    document.getElementById("message").textContent = message;
+  active = false;
+  document.getElementById("message").textContent = message;
+}
+
+function loop() {
+  update();
+  requestAnimationFrame(loop);
 }
 
 function startGame() {
-    x = 40;
-    y = 0;
-    velocity = 0;
-    jumping = false;
-    keys = 0;
-    life = 3;
-    monsterX = 400;
-    active = true;
+  x = 20;
+  y = 0;
+  velocity = 0;
+  jumping = false;
+  keys = 0;
+  life = 3;
+  active = true;
+  monsterX = game.clientWidth * 0.55;
+  direction = 1;
+  lastHit = 0;
 
-    player.style.display = "block";
-    key.style.display = "block";
-    princess.style.display = "block";
+  key.style.display = "block";
 
-    document.getElementById("life").textContent = life;
-    document.getElementById("keys").textContent = keys;
-    document.getElementById("message").textContent =
-        "Hãy tìm chìa khóa và cứu công chúa!";
+  document.getElementById("life").textContent = 3;
+  document.getElementById("keys").textContent = 0;
+  document.getElementById("message").textContent =
+    "Hãy tìm chìa khóa và cứu công chúa!";
 
-    render();
-    requestAnimationFrame(update);
+  render();
 }
 
-startGame();
+// Bàn phím máy tính
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft" || e.key === "a")
+    move(-1);
+
+  if (e.key === "ArrowRight" || e.key === "d")
+    move(1);
+
+  if (e.key === " " || e.key === "ArrowUp")
+    jump();
+});
+
+// Nút cảm ứng điện thoại
+function holdButton(id, action) {
+  const button = document.getElementById(id);
+  let timer = null;
+
+  button.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    action();
+    timer = setInterval(action, 110);
+  });
+
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  button.addEventListener("pointerup", stop);
+  button.addEventListener("pointerleave", stop);
+  button.addEventListener("pointercancel", stop);
+}
+
+holdButton("left", () => move(-1));
+holdButton("right", () => move(1));
+
+document.getElementById("jump")
+  .addEventListener("pointerdown", e => {
+    e.preventDefault();
+    jump();
+  });
+
+render();
+requestAnimationFrame(loop);
 </script>
 
 </body>
