@@ -11,15 +11,16 @@
 
 body {
   margin: 0;
-  padding: 12px;
-  background: #dff3ff;
-  color: #875b65;
+  padding: 14px;
+  background: #e6f5ff;
+  color: #936c7b;
   font-family: Arial, sans-serif;
   text-align: center;
+  overflow-x: hidden;
 }
 
 h1 {
-  color: #f17da5;
+  color: #f28caf;
   font-size: 25px;
   text-shadow: 2px 2px white;
 }
@@ -35,72 +36,107 @@ h1 {
   width: 100%;
   max-width: 800px;
   height: min(55vh, 420px);
-  min-height: 280px;
+  min-height: 300px;
   margin: auto;
   overflow: hidden;
   border: 5px solid white;
-  border-radius: 22px;
+  border-radius: 25px;
   background: linear-gradient(
-    #9cddff 0%,
-    #e5f8ff 70%,
-    #a9df85 70%
+    #a9e0ff,
+    #eaf9ff 68%,
+    #b9e7a0 68%
   );
-  box-shadow: 0 5px 15px #a8d5e5;
+  box-shadow: 0 6px 18px #b6d9ed;
 }
 
+/* Mây */
+.cloud {
+  position: absolute;
+  font-size: 38px;
+  animation: cloudMove 12s infinite alternate ease-in-out;
+}
+
+.cloud.one { top: 25px; left: 12%; }
+.cloud.two { top: 65px; right: 15%; animation-delay: 2s; }
+
+@keyframes cloudMove {
+  from { transform: translateX(-12px); }
+  to { transform: translateX(15px); }
+}
+
+/* Cỏ */
 #ground {
   position: absolute;
   bottom: 0;
   width: 100%;
   height: 70px;
-  background: #a5d878;
-  border-top: 7px solid #c9ed91;
+  background: #a8db85;
+  border-top: 7px solid #d1efa0;
+  z-index: 1;
 }
 
+.flower {
+  position: absolute;
+  bottom: 48px;
+  font-size: 20px;
+  z-index: 2;
+}
+
+/* Nhân vật */
 .character {
   position: absolute;
-  font-size: 43px;
   bottom: 70px;
-  line-height: 1;
-  user-select: none;
+  width: 76px;
+  height: 90px;
+  z-index: 3;
+  transform-origin: bottom center;
   filter: drop-shadow(2px 4px 2px #0002);
+  user-select: none;
+}
+
+.character svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 #player {
   left: 20px;
-  transform-origin: bottom center;
-  z-index: 3;
   animation: foxIdle .8s infinite ease-in-out;
 }
 
 #player.running {
-  animation: foxRun .22s infinite alternate;
+  animation: foxRun .2s infinite alternate;
 }
 
 #player.jumping {
   animation: foxJump .25s infinite alternate;
 }
 
-#monster {
-  left: 55%;
-  z-index: 2;
-  animation: monsterBounce .6s infinite ease-in-out;
-}
-
-#key {
-  left: 30%;
-  bottom: 105px;
-  animation: keyGlow .9s infinite alternate;
-}
-
 #princess {
   right: 12px;
-  z-index: 2;
+  width: 76px;
   animation: bunnyBounce 1s infinite ease-in-out;
 }
 
 #princess.rescued {
-  animation: happyBunny .35s infinite alternate;
+  animation: happyBunny .3s infinite alternate;
+}
+
+#monster {
+  width: 55px;
+  height: 65px;
+  font-size: 48px;
+  animation: monsterBounce .6s infinite ease-in-out;
+}
+
+#key {
+  width: 40px;
+  height: 50px;
+  font-size: 35px;
+  left: 30%;
+  bottom: 105px;
+  animation: keyGlow .9s infinite alternate;
 }
 
 #castle {
@@ -108,36 +144,37 @@ h1 {
   right: 0;
   bottom: 70px;
   font-size: 65px;
+  z-index: 1;
 }
 
 @keyframes foxIdle {
-  0%, 100% { transform: translateY(0) rotate(0); }
+  0%,100% { transform: translateY(0); }
   50% { transform: translateY(-4px) rotate(-3deg); }
 }
 
 @keyframes foxRun {
-  from { transform: translateY(0) rotate(-9deg) scale(1.04); }
-  to { transform: translateY(-6px) rotate(9deg) scale(.96); }
+  from { transform: translateY(0) rotate(-9deg); }
+  to { transform: translateY(-7px) rotate(9deg); }
 }
 
 @keyframes foxJump {
-  from { transform: rotate(-10deg) scale(1.05); }
-  to { transform: rotate(10deg) scale(.95); }
-}
-
-@keyframes monsterBounce {
-  0%, 100% { transform: translateY(0) rotate(-4deg); }
-  50% { transform: translateY(-8px) rotate(4deg); }
+  from { transform: rotate(-8deg) scale(1.05); }
+  to { transform: rotate(8deg) scale(.96); }
 }
 
 @keyframes bunnyBounce {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-6px) rotate(3deg); }
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-7px) rotate(3deg); }
 }
 
 @keyframes happyBunny {
   from { transform: translateY(-5px) rotate(-10deg); }
-  to { transform: translateY(-15px) rotate(10deg); }
+  to { transform: translateY(-17px) rotate(10deg); }
+}
+
+@keyframes monsterBounce {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
 }
 
 @keyframes keyGlow {
@@ -149,7 +186,7 @@ h1 {
   color: #e66c99;
   font-weight: bold;
   font-size: 17px;
-  min-height: 30px;
+  min-height: 35px;
   margin: 15px 0;
 }
 
@@ -194,12 +231,13 @@ h1 {
   box-shadow: 0 4px 0 #e6a84d;
 }
 
+/* Trái tim */
 .heart {
   position: absolute;
   font-size: 23px;
   pointer-events: none;
   animation: heartFly 1.2s forwards;
-  z-index: 5;
+  z-index: 8;
 }
 
 @keyframes heartFly {
@@ -211,6 +249,50 @@ h1 {
     opacity: 0;
     transform: translateY(-90px) scale(1.5);
   }
+}
+
+/* Màn hình chiến thắng */
+#win {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #fff0f5ee;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+#win.show {
+  display: flex;
+}
+
+#win h2 {
+  color: #ec82a5;
+  font-size: 27px;
+}
+
+#win p {
+  color: #a56c80;
+  font-size: 18px;
+}
+
+.hug {
+  font-size: 75px;
+  animation: hug 1s infinite alternate;
+}
+
+@keyframes hug {
+  from { transform: scale(1) rotate(-5deg); }
+  to { transform: scale(1.12) rotate(5deg); }
+}
+
+@media(max-width:480px) {
+  h1 { font-size: 21px; }
+  .character { width: 66px; }
+  #princess { width: 66px; }
+  #game { min-height: 290px; }
 }
 </style>
 </head>
@@ -226,15 +308,121 @@ h1 {
 </div>
 
 <div id="game">
-  <div id="ground"></div>
+
+  <div class="cloud one">☁️</div>
+  <div class="cloud two">☁️</div>
+
   <div id="castle">🏰</div>
-  <div class="character" id="player">🦊</div>
+
+  <div class="flower" style="left:12%">🌼</div>
+  <div class="flower" style="left:48%">🌷</div>
+  <div class="flower" style="left:75%">🌸</div>
+
+  <div id="ground"></div>
+
+  <!-- CÁO CON -->
+  <div class="character" id="player">
+    <svg viewBox="0 0 100 110">
+      <ellipse cx="76" cy="78" rx="19" ry="15" fill="#F5A66F"/>
+      <ellipse cx="82" cy="75" rx="10" ry="9" fill="#FFF1DF"/>
+
+      <path d="M25 35 Q8 0 18 5 Q39 10 42 34"
+        fill="#E99155" stroke="#B96D49" stroke-width="2"/>
+      <path d="M28 27 Q18 9 21 13 Q34 18 36 31"
+        fill="#F9C0B5"/>
+
+      <path d="M61 34 Q73 1 83 12 Q85 25 72 43"
+        fill="#E99155" stroke="#B96D49" stroke-width="2"/>
+      <path d="M69 31 Q77 13 79 17 Q79 29 70 36"
+        fill="#F9C0B5"/>
+
+      <ellipse cx="49" cy="83" rx="28" ry="25" fill="#F4A36B"/>
+      <ellipse cx="49" cy="87" rx="17" ry="17" fill="#FFF0DC"/>
+
+      <circle cx="49" cy="49" r="36"
+        fill="#F6AE78" stroke="#C77D51" stroke-width="1.5"/>
+
+      <ellipse cx="49" cy="61" rx="21" ry="15" fill="#FFF2E4"/>
+      <ellipse cx="49" cy="55" rx="5" ry="3.5" fill="#9B6261"/>
+
+      <ellipse cx="36" cy="47" rx="4.5" ry="6" fill="#553C3C"/>
+      <ellipse cx="61" cy="47" rx="4.5" ry="6" fill="#553C3C"/>
+      <circle cx="37.5" cy="45" r="1.7" fill="white"/>
+      <circle cx="62.5" cy="45" r="1.7" fill="white"/>
+
+      <ellipse cx="26" cy="59" rx="8" ry="4" fill="#F58F9D" opacity=".65"/>
+      <ellipse cx="72" cy="59" rx="8" ry="4" fill="#F58F9D" opacity=".65"/>
+
+      <path d="M44 65 Q49 71 54 65"
+        fill="none" stroke="#9B6261" stroke-width="2"
+        stroke-linecap="round"/>
+
+      <ellipse cx="34" cy="103" rx="12" ry="5" fill="#E99155"/>
+      <ellipse cx="63" cy="103" rx="12" ry="5" fill="#E99155"/>
+    </svg>
+  </div>
+
   <div class="character" id="monster">👾</div>
   <div class="character" id="key">🔑</div>
-  <div class="character" id="princess">🐰</div>
+
+  <!-- THỎ BÔNG -->
+  <div class="character" id="princess">
+    <svg viewBox="0 0 100 115">
+      <path d="M30 40 Q5 -5 17 4 Q42 9 44 43"
+        fill="#FFF9F5" stroke="#E8D5D4" stroke-width="2"/>
+      <path d="M29 30 Q15 7 20 13 Q35 18 38 37"
+        fill="#F5AFC0"/>
+
+      <path d="M62 40 Q75 -5 86 8 Q91 30 70 45"
+        fill="#FFF9F5" stroke="#E8D5D4" stroke-width="2"/>
+      <path d="M69 34 Q81 10 83 16 Q83 31 70 40"
+        fill="#F5AFC0"/>
+
+      <ellipse cx="50" cy="86" rx="28" ry="25"
+        fill="#FFF9F5" stroke="#E8D5D4" stroke-width="2"/>
+      <ellipse cx="50" cy="91" rx="16" ry="15" fill="white"/>
+
+      <circle cx="50" cy="51" r="36"
+        fill="#FFF9F5" stroke="#E8D5D4" stroke-width="2"/>
+
+      <path d="M65 20 Q76 9 79 21 Q77 30 65 27 Q54 34 53 24 Q55 16 65 20"
+        fill="#F48FB1"/>
+      <circle cx="65" cy="24" r="4" fill="#D96F98"/>
+
+      <ellipse cx="37" cy="49" rx="4.5" ry="6" fill="#594343"/>
+      <ellipse cx="62" cy="49" rx="4.5" ry="6" fill="#594343"/>
+      <circle cx="38.5" cy="47" r="1.8" fill="white"/>
+      <circle cx="63.5" cy="47" r="1.8" fill="white"/>
+
+      <path d="M46 59 Q50 55 54 59 Q50 65 46 59"
+        fill="#F19AAE"/>
+      <path d="M50 64 Q45 70 41 65 M50 64 Q55 70 59 65"
+        fill="none" stroke="#A77B7B" stroke-width="1.8"
+        stroke-linecap="round"/>
+
+      <ellipse cx="26" cy="62" rx="8" ry="4"
+        fill="#F4A6B6" opacity=".7"/>
+      <ellipse cx="74" cy="62" rx="8" ry="4"
+        fill="#F4A6B6" opacity=".7"/>
+
+      <ellipse cx="35" cy="107" rx="12" ry="5" fill="#FFF9F5"/>
+      <ellipse cx="65" cy="107" rx="12" ry="5" fill="#FFF9F5"/>
+    </svg>
+  </div>
+
+  <div id="win">
+    <div class="hug">🦊💕🐰</div>
+    <h2>YÊU QUÁ! 💗</h2>
+    <p>Cáo con đã cứu được Thỏ bông!</p>
+    <p>Hai bạn sẽ mãi bên nhau nhé! 🌷</p>
+    <button id="restartWin" onclick="startGame()">Chơi lại 💕</button>
+  </div>
+
 </div>
 
-<p id="message">Hãy tìm chìa khóa và cứu Thỏ bông nhé! 💗</p>
+<p id="message">
+  Hãy tìm chìa khóa và cứu Thỏ bông nhé! 💗
+</p>
 
 <div id="controls">
   <button class="control" id="left">⬅️</button>
@@ -333,12 +521,14 @@ function update() {
   if (keys === 0 &&
       Math.abs(x - width * 0.30) < 35 &&
       y < 45) {
+
     keys = 1;
     key.style.display = "none";
 
     document.getElementById("keys").textContent = 1;
     document.getElementById("message").textContent =
       "✨ Đã lấy chìa khóa! Mau đến cứu Thỏ bông!";
+
     createHeart();
   }
 
@@ -350,9 +540,11 @@ function update() {
     lastHit = Date.now();
 
     document.getElementById("life").textContent = life;
+
     x = 20;
     y = 0;
     jumping = false;
+
     player.classList.remove("jumping");
 
     if (life <= 0) {
@@ -360,16 +552,19 @@ function update() {
     }
   }
 
-  // Cứu Thỏ bông
+  // Cứu thỏ
   const princessX = width - 55;
 
   if (x > princessX - 35) {
     if (keys === 1) {
       princess.classList.add("rescued");
+      endGame("💗 Cáo con đã cứu được Thỏ bông!");
 
-      endGame("💗 YÊU QUÁ! Cáo con đã cứu được Thỏ bông!");
-      for (let i = 0; i < 5; i++) createHeart();
+      document.getElementById("win").classList.add("show");
 
+      for (let i = 0; i < 8; i++) {
+        setTimeout(createHeart, i * 150);
+      }
     } else {
       x = princessX - 40;
       document.getElementById("message").textContent =
@@ -406,6 +601,7 @@ function startGame() {
   princess.classList.remove("rescued");
 
   key.style.display = "block";
+  document.getElementById("win").classList.remove("show");
 
   document.getElementById("life").textContent = 3;
   document.getElementById("keys").textContent = 0;
@@ -421,11 +617,11 @@ document.addEventListener("keydown", e => {
     e.preventDefault();
   }
 
-  if (e.key === "ArrowLeft" || e.key === "a")
+  if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a")
     move(-1);
 
-  if (e.key === "ArrowRight" || e.key === "d")
-    move(+2);
+  if (e.key === "ArrowRight" || e.key.toLowerCase() === "d")
+    move(2);
 
   if (e.key === " " || e.key === "ArrowUp")
     jump();
@@ -453,7 +649,7 @@ function holdButton(id, action) {
 }
 
 holdButton("left", () => move(-1));
-holdButton("right", () => move(+2));
+holdButton("right", () => move(2));
 
 document.getElementById("jump")
   .addEventListener("pointerdown", e => {
@@ -461,7 +657,7 @@ document.getElementById("jump")
     jump();
   });
 
-render();
+startGame();
 requestAnimationFrame(loop);
 </script>
 
